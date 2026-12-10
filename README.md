@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Suhaib Abuafifeh — AI & Data Science Portfolio
+
+Bilingual (English LTR / Arabic RTL) personal portfolio website for **Suhaib Abuafifeh**, an Artificial Intelligence & Data Science undergraduate at **Tafila Technical University**, Jordan.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **UI Library:** React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/turbopack`)
+- **Icons:** `lucide-react` + custom SVG brand icons
+- **Fonts:** `Syne`, `Plus Jakarta Sans`, `IBM Plex Sans Arabic`, and `JetBrains Mono` via `next/font/google`
+
+## Key Features
+
+- **Bilingual EN / AR Experience:** Full left-to-right (English) and right-to-left (Arabic) layout switching with `localStorage` persistence and pre-paint direction initialization.
+- **Interactive AI Workspace:** Hero developer keycap cluster and SVG workflow graph with pointer tilt and reduced-motion static fallback.
+- **Code-Formed Portrait Reveal:** Client-side HTML5 Canvas animation that samples the local portrait (`/images/suhaib-portrait.jpg`) in-browser, assembles code particles into the portrait silhouette, and transitions cleanly to the original photo with replay, hide, reduced-motion, and `<noscript>` support.
+- **Projects & Case Studies:** Featured editorial spreads (**Murattab**, **FinX**) and additional projects (**FinX Marketing**, **ATHAR**, **MB Barber Shop**, **Ranosh Casting Agency**, **Mohammad Joudeh**, **Haneen Baccouch**) with an accessible case study dialog.
+- **Education & Leadership:** Interactive timeline cards covering Tafila Technical University and Fintech Rally 2026 — University Edition.
+- **Certificates & Digital Badges:** All 16 credentials with category filtering, matched local badge artwork, issuer placeholders where artwork is unavailable, and transparent verification indicators.
+- **Services & Contact:** Toggleable services linking into a `mailto:` email composer, one-click email copy, and interactive signal visual.
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
+
+```bash
+npm install
+```
+
+2. **Run the development server:**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Lint & Production Build:**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm run start
+```
 
-## Learn More
+## Content Maintenance
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All portfolio data is centralized under `src/data/` (`profile.ts`, `skills.ts`, `projects.ts`, `certificates.ts`, `services.ts`, `translations.ts`). See [CONTENT_GUIDE.md](./CONTENT_GUIDE.md) for step-by-step instructions on updating your academic year, projects, certificates, portrait, or public CV link.

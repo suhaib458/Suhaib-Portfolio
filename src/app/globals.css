@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #080a12;
+  --bg-surface: #111827;
+  --bg-elevated: #0e1422;
+  --text-primary: #f6f8ff;
+  --text-secondary: #a7b1c5;
+  --accent-cyan: #55e4e0;
+  --accent-purple: #a58bff;
+  --border-subtle: rgba(246, 248, 255, 0.09);
+  --border-strong: rgba(85, 228, 224, 0.28);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-cyan: var(--accent-cyan);
+  --color-purple: var(--accent-purple);
+  --font-display: var(--font-syne), var(--font-ibm-arabic), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), var(--font-ibm-arabic), system-ui, sans-serif;
+  --font-arabic: var(--font-ibm-arabic), var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+
+html[lang="ar"] .font-display {
+  font-family: var(--font-arabic);
+  letter-spacing: 0 !important;
+}
+
+/* Custom hairline grid background */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(246, 248, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 248, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+/* Editorial gradient text */
+.text-accent-gradient {
+  background: linear-gradient(120deg, #f6f8ff 10%, #55e4e0 55%, #a58bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle section reveal */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise-in {
+  animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise-in,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
