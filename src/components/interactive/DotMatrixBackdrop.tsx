@@ -66,11 +66,11 @@ export function DotMatrixBackdrop() {
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
           if (boost > 0.25) {
-            ctx.fillStyle = `rgba(85, 228, 224, ${alpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(143, 0, 26, ${alpha.toFixed(3)})`;
           } else if (wave > 0.72) {
-            ctx.fillStyle = `rgba(165, 139, 255, ${alpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(163, 93, 100, ${alpha.toFixed(3)})`;
           } else {
-            ctx.fillStyle = `rgba(246, 248, 255, ${alpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(75, 32, 40, ${alpha.toFixed(3)})`;
           }
           ctx.fill();
         }
@@ -96,7 +96,7 @@ export function DotMatrixBackdrop() {
         className="pointer-events-none absolute inset-0 opacity-30"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(85,228,224,0.22) 1px, transparent 1px)",
+            "radial-gradient(rgba(143,0,26,0.22) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />

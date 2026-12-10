@@ -1,26 +1,14 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import {
-  Syne,
-  Plus_Jakarta_Sans,
   IBM_Plex_Sans_Arabic,
   JetBrains_Mono,
 } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
+const hikayat = localFont({ src: "../../public/fonts/TSHikayatVF.woff2", variable: "--font-hikayat", display: "swap", weight: "100 900" });
+const thmanyah = localFont({ src: "../../public/fonts/thmanyahserifdisplay-Regular.woff2", variable: "--font-thmanyah", display: "swap" });
 
 const ibmArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
@@ -83,13 +71,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${syne.variable} ${jakarta.variable} ${ibmArabic.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${hikayat.variable} ${thmanyah.variable} ${ibmArabic.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: prePaintLangScript }} />
-        <meta name="theme-color" content="#080a12" />
+        <meta name="theme-color" content="#e6ddc2" />
       </head>
-      <body className="min-h-full bg-[#080a12] text-[#f6f8ff] selection:bg-[#55e4e0]/25 selection:text-[#55e4e0]">
+      <body className="min-h-full bg-[#e6ddc2] text-[#4b2028] selection:bg-[#8f001a] selection:text-[#e6ddc2]">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

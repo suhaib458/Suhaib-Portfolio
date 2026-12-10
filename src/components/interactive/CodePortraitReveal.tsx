@@ -153,11 +153,11 @@ export function CodePortraitReveal() {
               const dist = 90 + Math.random() * 190;
               const tint =
                 edge > 55
-                  ? "#55e4e0"
+                  ? "#8f001a"
                   : lum > 0.58
                     ? `rgba(${r}, ${g}, ${b}, 0.95)`
                     : Math.random() > 0.65
-                      ? "#a58bff"
+                      ? "#a35d64"
                       : `rgba(${Math.min(255, r + 40)}, ${Math.min(255, g + 55)}, ${Math.min(255, b + 70)}, 0.9)`;
 
               particles.push({
@@ -182,7 +182,7 @@ export function CodePortraitReveal() {
           ctx.clearRect(0, 0, width, height);
 
           // Subtle background grid pulse
-          ctx.fillStyle = "rgba(8, 10, 18, 0.92)";
+          ctx.fillStyle = "rgba(230, 221, 194, 0.92)";
           ctx.fillRect(0, 0, width, height);
 
           ctx.textAlign = "center";
@@ -234,19 +234,19 @@ export function CodePortraitReveal() {
 
   return (
     <div className="relative mx-auto w-full max-w-[380px]">
-      <div className="relative overflow-hidden rounded-2xl border border-[#f6f8ff]/12 bg-[#0d1220] shadow-2xl">
+      <div className="relative overflow-hidden rounded-2xl border border-[#4b2028]/12 bg-[#e9e1cb] shadow-2xl">
         {/* Top telemetry header */}
-        <div className="flex items-center justify-between border-b border-[#f6f8ff]/10 px-4 py-3">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[#55e4e0]">
+        <div className="flex items-center justify-between border-b border-[#4b2028]/10 px-4 py-3">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#8f001a]">
             {t.about.portraitBadge}
           </span>
-          <span className="font-mono text-[11px] text-[#a7b1c5]">
-            {phase === "revealed" ? "100% VERIFIED" : phase === "assembling" ? "COMPILING..." : "ENCRYPTED"}
+          <span className="font-mono text-[11px] text-[#72575a]">
+            {phase === "revealed" ? "PORTRAIT REVEALED" : phase === "assembling" ? "COMPILING..." : "AWAITING INPUT"}
           </span>
         </div>
 
         {/* Portrait Frame */}
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#080a12]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#e6ddc2]">
           {/* Idle / Encrypted Code Matrix Preview */}
           <div
             aria-hidden={phase === "revealed"}
@@ -259,13 +259,13 @@ export function CodePortraitReveal() {
               className="pointer-events-none absolute inset-0 opacity-35"
               style={{
                 backgroundImage:
-                  "radial-gradient(circle at 52% 34%, rgba(85,228,224,0.22), transparent 45%), radial-gradient(circle at 48% 72%, rgba(165,139,255,0.18), transparent 50%)",
+                  "radial-gradient(circle at 52% 34%, rgba(143,0,26,0.22), transparent 45%), radial-gradient(circle at 48% 72%, rgba(163,93,100,0.18), transparent 50%)",
               }}
             />
             <pre
               dir="ltr"
               aria-hidden="true"
-              className="pointer-events-none select-none font-mono text-[11px] leading-relaxed text-[#55e4e0]/45"
+              className="pointer-events-none select-none font-mono text-[11px] leading-relaxed text-[#8f001a]/45"
             >
 {`01010011 01010101 01001000
   { identity: "suhaib.jpg" }
@@ -275,8 +275,8 @@ export function CodePortraitReveal() {
 10101001 11001010 01010011`}
             </pre>
 
-            <div className="relative z-10 mt-6 rounded-xl border border-[#f6f8ff]/10 bg-[#111827]/90 px-4 py-3 backdrop-blur">
-              <p className="text-xs leading-relaxed text-[#a7b1c5]">
+            <div className="relative z-10 mt-6 rounded-xl border border-[#4b2028]/10 bg-[#e0d5b8]/90 px-4 py-3 backdrop-blur">
+              <p className="text-xs leading-relaxed text-[#72575a]">
                 {t.about.portraitIdleHint}
               </p>
             </div>
@@ -305,18 +305,18 @@ export function CodePortraitReveal() {
           {phase === "revealed" && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#080a12]/80 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#e6ddc2]/80 to-transparent"
             />
           )}
         </div>
 
         {/* Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#f6f8ff]/10 bg-[#0d1220] px-4 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#4b2028]/10 bg-[#e9e1cb] px-4 py-3.5">
           {phase === "idle" ? (
             <button
               type="button"
               onClick={runParticleAssembly}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#55e4e0] px-4 py-2.5 text-sm font-semibold text-[#080a12] transition-colors hover:bg-[#7ef1ed]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#8f001a] px-4 py-2.5 text-sm font-semibold text-[#fff5df] transition-colors hover:bg-[#690013]"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               <span>{t.about.portraitRevealBtn}</span>
@@ -327,7 +327,7 @@ export function CodePortraitReveal() {
                 type="button"
                 onClick={runParticleAssembly}
                 disabled={phase === "assembling"}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#55e4e0]/40 bg-[#55e4e0]/12 px-3 py-2 text-xs font-semibold text-[#55e4e0] transition-colors hover:bg-[#55e4e0]/20 disabled:opacity-50"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#8f001a]/40 bg-[#8f001a]/12 px-3 py-2 text-xs font-semibold text-[#8f001a] transition-colors hover:bg-[#8f001a]/20 disabled:opacity-50"
               >
                 {reducedMotion ? (
                   <Eye className="h-4 w-4" aria-hidden="true" />
@@ -339,7 +339,7 @@ export function CodePortraitReveal() {
               <button
                 type="button"
                 onClick={handleHide}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#f6f8ff]/15 bg-[#111827] px-3.5 py-2 text-xs font-medium text-[#f6f8ff] transition-colors hover:border-[#a58bff]/50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#4b2028]/15 bg-[#e0d5b8] px-3.5 py-2 text-xs font-medium text-[#4b2028] transition-colors hover:border-[#a35d64]/50"
               >
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
                 <span>{t.about.portraitHideBtn}</span>

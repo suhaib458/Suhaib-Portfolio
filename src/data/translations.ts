@@ -28,7 +28,7 @@ export const translations = {
     },
     about: {
       index: "02 / ABOUT ME",
-      heading: "Turning AI Curiosity Into Usable Products.",
+      heading: "About Me",
       locationLabel: "Location",
       universityLabel: "University",
       standingLabel: "Academic Standing",
@@ -44,7 +44,7 @@ export const translations = {
     },
     skills: {
       index: "03 / SKILLS & TOOLKIT",
-      heading: "Foundations, AI Workflows & Project Stack.",
+      heading: "My Toolkit",
       subtitle:
         "Skills organized clearly by academic foundations, product workflows, and technologies applied across real projects — without inflated ratings or fabricated percentages.",
       pipelineTitle: "Interactive AI Product Pipeline",
@@ -52,7 +52,7 @@ export const translations = {
     },
     projects: {
       index: "04 / FEATURED WORK & PROJECTS",
-      heading: "Selected Builds & Case Studies.",
+      heading: "Selected Work",
       subtitle:
         "From Arabic-first student software to competition prototypes and bilingual web experiences.",
       featuredLabel: "Featured Case Study",
@@ -77,7 +77,7 @@ export const translations = {
     },
     education: {
       index: "05 / EDUCATION & LEADERSHIP",
-      heading: "Academic Path & Team Leadership.",
+      heading: "The Journey",
       subtitle:
         "Combining formal undergraduate study in AI & Data Science with hands-on leadership in competitive product building.",
       educationBadge: "Education",
@@ -85,7 +85,7 @@ export const translations = {
     },
     certificates: {
       index: "06 / CERTIFICATES & DIGITAL BADGES",
-      heading: "16 Verified & Documented Credentials.",
+      heading: "Certificates & Badges",
       subtitle:
         "Every credential retains its exact issuer, title, date where provided, and direct link — clearly distinguishing public verification pages from sign-in-protected or dynamic links.",
       viewCredential: "View Credential",
@@ -107,14 +107,14 @@ export const translations = {
     },
     services: {
       index: "07 / SERVICES",
-      heading: "How We Can Collaborate.",
+      heading: "What I Do",
       subtitle:
         "Practical design, prototyping, and web development support for startups, student initiatives, and small businesses.",
       inquireBtn: "Discuss This Service",
     },
     contact: {
       index: "08 / CONTACT",
-      heading: "Let’s Build Something Meaningful.",
+      heading: "Let’s build it together.",
       subtitle:
         "Whether you have a project, an internship opportunity, or an idea to discuss, I’d love to hear from you.",
       copyEmail: "Copy Email",
@@ -176,7 +176,7 @@ export const translations = {
     },
     about: {
       index: "02 / عني",
-      heading: "تحويل الشغف بالذكاء الاصطناعي إلى منتجات مفيدة.",
+      heading: "من أنا",
       locationLabel: "الدولة",
       universityLabel: "الجامعة",
       standingLabel: "المرحلة الدراسية",
@@ -192,7 +192,7 @@ export const translations = {
     },
     skills: {
       index: "03 / المهارات والأدوات",
-      heading: "الأساس البرمجي، مسارات الذكاء الاصطناعي، وتقنيات المشاريع.",
+      heading: "أدواتي ومهاراتي",
       subtitle:
         "مهارات مصنفة بوضوح بين الأساس الأكاديمي، ومسارات بناء المنتجات، والتقنيات المستخدمة فعلياً في المشاريع دون نسب مبالغ فيها.",
       pipelineTitle: "مخطط تفاعلي لمسار بناء المنتج الذكي",
@@ -200,7 +200,7 @@ export const translations = {
     },
     projects: {
       index: "04 / المشاريع ودراسات الحالة",
-      heading: "مشاريع مختارة ونماذج أولية.",
+      heading: "مشاريع مختارة",
       subtitle:
         "من تطبيقات الطلبة العربية إلى نماذج المسابقات التقنية والمواقع ثنائية اللغة.",
       featuredLabel: "دراسة حالة رئيسية",
@@ -225,7 +225,7 @@ export const translations = {
     },
     education: {
       index: "05 / التعليم والقيادة",
-      heading: "المسار الأكاديمي والقيادة التقنية.",
+      heading: "رحلتي",
       subtitle:
         "الجمع بين الدراسة الجامعية في الذكاء الاصطناعي وعلم البيانات والقيادة العملية في تطوير المنتجات.",
       educationBadge: "التعليم",
@@ -233,7 +233,7 @@ export const translations = {
     },
     certificates: {
       index: "06 / الشهادات والشارات الرقمية",
-      heading: "16 شهادة وشارة موثقة.",
+      heading: "الشهادات والشارات",
       subtitle:
         "تحافظ كل بطاقة على الاسم الدقيق للشهادة والجهة المانحة والتاريخ والرابط المباشر، مع توضيح حالة التحقق العام أو الروابط التي تتطلب تسجيل الدخول.",
       viewCredential: "عرض الشهادة",
@@ -255,14 +255,14 @@ export const translations = {
     },
     services: {
       index: "07 / الخدمات",
-      heading: "كيف يمكننا التعاون.",
+      heading: "ما أقدمه",
       subtitle:
         "دعم عملي في تصميم وتطوير المواقع والنماذج الأولية والهويات البصرية للمشاريع الناشئة والمبادرات.",
       inquireBtn: "مناقشة هذه الخدمة",
     },
     contact: {
       index: "08 / التواصل",
-      heading: "خلّينا نحوّل فكرتك إلى شيء مميز.",
+      heading: "لنبنِ شيئًا مميزًا معًا.",
       subtitle:
         "سواء كان لديك مشروع أو فرصة تدريب أو فكرة ترغب بمناقشتها، يسعدني التواصل معك.",
       copyEmail: "نسخ البريد",
