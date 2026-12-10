@@ -7,7 +7,7 @@ import { profile } from "@/data/profile";
 import { getTranslations } from "@/data/translations";
 
 export function Navbar() {
-  const { locale, toggleLocale } = useLanguage();
+  const { locale, toggleLocale, transitioning } = useLanguage();
   const t = getTranslations(locale);
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -91,11 +91,13 @@ export function Navbar() {
             <button
               type="button"
               onClick={toggleLocale}
+              disabled={transitioning}
+              className="language-switch"
               aria-label={t.nav.switchLangLabel}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#4b2028]/14 bg-[#e0d5b8]/80 px-3 py-1.5 text-xs font-medium text-[#4b2028] transition-colors hover:border-[#8f001a]/50 hover:text-[#8f001a]"
+
             >
               <Globe className="h-3.5 w-3.5 text-[#8f001a]" aria-hidden="true" />
-              <span>{t.nav.switchToLang}</span>
+              <span className="language-options" dir="ltr"><span className={locale === "en" ? "is-current" : ""}>EN</span><span aria-hidden="true">/</span><span className={locale === "ar" ? "is-current" : ""}>عربي</span></span>
             </button>
 
             <a

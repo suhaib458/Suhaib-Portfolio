@@ -1,100 +1,19 @@
 "use client";
-
-import {
-  ArrowRight,
-  Layers,
-  Layout,
-  Palette,
-  PenTool,
-  Presentation,
-  Sparkles,
-} from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
-import { services } from "@/data/services";
-import type { ServiceEntry } from "@/data/types";
-import { getTranslations } from "@/data/translations";
-
-interface ServicesSectionProps {
-  onInquireService?: (serviceTitle: string) => void;
-}
-
-const iconMap: Record<ServiceEntry["icon"], React.ComponentType<{ className?: string }>> = {
-  layout: Layout,
-  layers: Layers,
-  sparkles: Sparkles,
-  palette: Palette,
-  presentation: Presentation,
-  pentool: PenTool,
-};
-
-export function ServicesSection({ onInquireService }: ServicesSectionProps) {
-  const { locale } = useLanguage();
-  const t = getTranslations(locale);
-
-  const visibleServices = services.filter((s) => s.visible);
-
-  return (
-    <section id="services" className="editorial-section border-b border-[#4b2028]/10 py-16 sm:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#8f001a]">
-            {t.services.index}
-          </p>
-          <h2 className="font-display text-3xl font-bold leading-tight text-[#4b2028] sm:text-4xl lg:text-5xl">
-            {t.services.heading}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#72575a] sm:text-lg">
-            {t.services.subtitle}
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleServices.map((service) => {
-            const Icon = iconMap[service.icon];
-            const titleText = service.title[locale];
-
-            return (
-              <article
-                key={service.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#4b2028]/10 bg-[#e9e1cb] p-6 transition-colors hover:border-[#a35d64]/45"
-              >
-                <div>
-                  <div className="mb-4 flex items-center justify-between gap-2">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#8f001a]/30 bg-[#8f001a]/10 text-[#8f001a]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="font-mono text-[11px] text-[#a35d64]">
-                      {service.focusTag[locale]}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-[#4b2028]">
-                    {titleText}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#72575a]">
-                    {service.description[locale]}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-[#4b2028]/10 pt-4">
-                  <a
-                    href="#contact"
-                    onClick={() => onInquireService?.(titleText)}
-                    className="inline-flex min-h-[40px] items-center gap-2 text-xs font-semibold text-[#8f001a] transition-colors hover:text-[#690013]"
-                  >
-                    <span>{t.services.inquireBtn}</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 rtl:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
+import {useEffect,useRef,useState} from 'react';
+import {ArrowLeft,ArrowRight,ArrowUpRight,Layers,Layout,Palette,PenTool,Presentation,Sparkles} from 'lucide-react';
+import {useLanguage} from '@/context/LanguageContext';
+import {services} from '@/data/services';
+import {getTranslations} from '@/data/translations';
+import {LineIllustration} from '@/components/interactive/LineIllustration';
+const icons={layout:Layout,layers:Layers,sparkles:Sparkles,palette:Palette,presentation:Presentation,pentool:PenTool};
+export function ServicesSection({onInquireService}:{onInquireService?:(title:string)=>void}){
+ const {locale}=useLanguage();const t=getTranslations(locale);const items=services.filter(s=>s.visible);const [active,setActive]=useState(0);const [leaving,setLeaving]=useState<number|null>(null);const [dx,setDx]=useState(0);const start=useRef<number|null>(null);const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current)},[]);
+ const next=()=>{if(!items.length||leaving!==null)return;setLeaving(active);timer.current=setTimeout(()=>{setActive(i=>(i+1)%items.length);setLeaving(null);setDx(0);timer.current=null},320)};
+ const previous=()=>{if(leaving!==null||!items.length)return;setActive(i=>(i-1+items.length)%items.length);setDx(0)};
+ // Keep all cards in the DOM, but only the front card is interactive.
+ if(!items.length)return null;
+ return <section id="services" className="editorial-section services-deck-section"><div className="editorial-container"><div className="section-spread"><div><p className="figure-caption">{t.services.index}</p><h2>{t.services.heading}</h2></div><p>{t.services.subtitle}</p></div><div className="service-deck-layout"><div className="deck-intro"><p className="figure-caption">{locale==='ar'?'صُممت حول فكرتك':'BUILT AROUND YOUR IDEA'}</p><h3>{locale==='ar'?'فكرة جيدة تستحق تنفيذًا مميزًا.':'Good ideas deserve thoughtful execution.'}</h3><p>{locale==='ar'?'تصفح البطاقات، واختر ما يناسب مشروعك.':'Explore the cards and find the right fit for your project.'}</p><div className="deck-controls" dir="ltr"><button onClick={previous} aria-label={locale==='ar'?'الخدمة السابقة':'Previous service'} disabled={leaving!==null}><ArrowLeft size={20}/></button><span aria-live="polite">{String(active+1).padStart(2,'0')} / {String(items.length).padStart(2,'0')}</span><button onClick={next} aria-label={locale==='ar'?'الخدمة التالية':'Next service'} disabled={leaving!==null}><ArrowRight size={20}/></button></div></div><div className="service-deck" role="region" aria-label={locale==='ar'?'بطاقات الخدمات':'Service card deck'} tabIndex={0} onKeyDown={e=>{if(e.target!==e.currentTarget)return;if(e.key==='ArrowRight'){e.preventDefault();next()}if(e.key==='ArrowLeft'){e.preventDefault();previous()}}} onPointerDown={e=>{if((e.target as HTMLElement).closest('a,button'))return;start.current=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(start.current!==null)setDx(e.clientX-start.current)}} onPointerUp={e=>{if(start.current===null)return;const distance=e.clientX-start.current;start.current=null;setDx(0);if(Math.abs(distance)>45){if(distance>0)next();else previous()}else next()}} onPointerCancel={()=>{start.current=null;setDx(0)}}>
+ {items.map((s,i)=>{const order=(i-active+items.length)%items.length;const Icon=icons[s.icon];return <article key={s.id} className={`service-card ${order===0?'front-card':''} ${leaving===i?'card-leaving':''}`} data-order={order} aria-hidden={order!==0} inert={order!==0} style={{zIndex:items.length-order,'--card-order':order,transform:order===0&&dx?`translateX(${dx*.6}px) rotate(${dx*.025}deg)`:undefined} as React.CSSProperties}><div className="service-card-top"><span dir="ltr">{String(i+1).padStart(2,'0')} / {String(items.length).padStart(2,'0')}</span><Icon size={22}/></div><LineIllustration kind={(['stack','phone','network','cards'] as const)[i%4]}/><div className="service-card-copy"><span className="figure-caption">{s.focusTag[locale]}</span><h3>{s.title[locale]}</h3><p>{s.description[locale]}</p><a href="#contact" onClick={()=>onInquireService?.(s.title[locale])}>{t.services.inquireBtn}<ArrowUpRight size={17}/></a></div><button type="button" className="card-flip-button" tabIndex={order===0?0:-1} onClick={next} aria-label={locale==='ar'?'اقلب البطاقة':'Turn card'}><Layers size={17}/></button></article>})}
+ </div></div><p className="deck-hint figure-caption">{locale==='ar'?'اسحب البطاقة أو اضغط عليها لتصفح الخدمات — أو استخدم الأسهم':'DRAG OR TAP A CARD TO EXPLORE — OR USE THE ARROW BUTTONS'}</p></div></section>
 }
