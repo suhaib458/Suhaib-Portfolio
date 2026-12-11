@@ -4,7 +4,7 @@ export const certificateCategories: {
   id: "all" | CertificateCategory;
   label: LocalizedText;
 }[] = [
-  { id: "all", label: { en: "All Credentials (16)", ar: "جميع الشهادات (16)" } },
+  { id: "all", label: { en: "All Credentials", ar: "جميع الشهادات" } },
   { id: "ai-ml", label: { en: "AI & Machine Learning", ar: "الذكاء الاصطناعي وتعلّم الآلة" } },
   { id: "data-science", label: { en: "Data Science & Analytics", ar: "علم البيانات والتحليل" } },
   { id: "programming", label: { en: "Programming", ar: "البرمجة" } },
@@ -203,15 +203,12 @@ export const certificates: CertificateEntry[] = [
     issueDate: "November 2026",
     credentialId: "b26f6e5e5a076583b9db4eadab4c147f",
     url: "https://academy.claude.com/verify/b26f6e5e5a076583b9db4eadab4c147f",
-    imagePath: null,
-    imageAlt: {
-      en: "Issuer placeholder for Anthropic Claude Academy: Introduction to Claude Cowork certificate",
-      ar: "عنصر نائب لشهادة أكاديمية كلود من Anthropic: مقدمة إلى Claude Cowork",
-    },
+    imagePath: "/images/badges/claude-cowork.webp",
+    imageAlt: {"en":"Claude Academy Introduction to Claude Cowork completion badge","ar":"شارة إتمام مقدمة Claude Cowork من أكاديمية Claude"},
     verificationStatus: "client-rendered",
     verificationNote: {
-      en: "Owner-provided verification link (page renders dynamically via JavaScript; preview file not bundled).",
-      ar: "رابط تحقق مزوّد من المالك (تُعرض الصفحة ديناميكياً عبر JavaScript؛ ملف المعاينة غير مرفق).",
+      en: "Owner-provided verification link (page renders dynamically via JavaScript).",
+      ar: "رابط تحقق مزوّد من المالك (تُعرض الصفحة ديناميكياً عبر JavaScript).",
     },
   },
   {
@@ -223,15 +220,12 @@ export const certificates: CertificateEntry[] = [
     issueDate: "November 2026",
     credentialId: "3eb564cafac14419a888e1a0eaf34244",
     url: "https://academy.claude.com/verify/3eb564cafac14419a888e1a0eaf34244",
-    imagePath: null,
-    imageAlt: {
-      en: "Issuer placeholder for Anthropic Claude Academy: Claude 101 certificate",
-      ar: "عنصر نائب لشهادة أكاديمية كلود من Anthropic: Claude 101",
-    },
+    imagePath: "/images/badges/claude-101.webp",
+    imageAlt: {"en":"Claude Academy Claude 101 completion badge","ar":"شارة إتمام Claude 101 من أكاديمية Claude"},
     verificationStatus: "client-rendered",
     verificationNote: {
-      en: "Owner-provided verification link (page renders dynamically via JavaScript; preview file not bundled).",
-      ar: "رابط تحقق مزوّد من المالك (تُعرض الصفحة ديناميكياً عبر JavaScript؛ ملف المعاينة غير مرفق).",
+      en: "Owner-provided verification link (page renders dynamically via JavaScript).",
+      ar: "رابط تحقق مزوّد من المالك (تُعرض الصفحة ديناميكياً عبر JavaScript).",
     },
   },
   {
@@ -284,11 +278,8 @@ export const certificates: CertificateEntry[] = [
     issueDate: "August 2026",
     credentialId: "eec78a03-0175-4e9b-802c-8062039ccb17",
     url: "https://cognitiveclass.ai/certificates/eec78a03-0175-4e9b-802c-8062039ccb17",
-    imagePath: null,
-    imageAlt: {
-      en: "Issuer placeholder for IBM Cognitive Class Fundamentals of AI certificate",
-      ar: "عنصر نائب لشهادة IBM Cognitive Class: أساسيات الذكاء الاصطناعي",
-    },
+    imagePath: "/images/badges/ibm-fundamentals-ai.webp",
+    imageAlt: {"en":"IBM Cognitive Class Fundamentals of AI certificate","ar":"شهادة أساسيات الذكاء الاصطناعي من IBM Cognitive Class"},
     verificationStatus: "client-rendered",
     verificationNote: {
       en: "Owner-provided Cognitive Class link (static check returned sign-in/client shell without public recipient metadata).",
@@ -334,5 +325,25 @@ export const certificates: CertificateEntry[] = [
       en: "Public LinkedIn Learning certificate page verified for Suhaib Abu Afifeh.",
       ar: "صفحة شهادة LinkedIn Learning عامة تم التحقق منها باسم صهيب أبو عفيفه.",
     },
+  },
+  {
+    "id": 17,
+    "title": "JavaScript Essentials 1",
+    "issuer": "Cisco",
+    "type": "digital-badge",
+    "category": "programming",
+    "issueDate": null,
+    "credentialId": "bee397a4-6bb5-4187-ab89-39df31a3505e",
+    "url": "https://www.credly.com/earner/earned/badge/bee397a4-6bb5-4187-ab89-39df31a3505e",
+    "imagePath": "/images/badges/cisco-javascript-essentials-1.webp",
+    "imageAlt": {
+      "en": "Cisco Networking Academy badge for JavaScript Essentials 1",
+      "ar": "شارة أكاديمية سيسكو للشبكات: أساسيات JavaScript 1"
+    },
+    "verificationStatus": "requires-login",
+    "verificationNote": {
+      "en": "Owner-provided Credly earner link; public recipient verification was unavailable.",
+      "ar": "رابط Credly مزوّد من المالك؛ تعذّر التحقق العام من بيانات المستلم."
+    }
   },
 ];

@@ -69,6 +69,7 @@ export function Navbar() {
         {t.skipToContent}
       </a>
 
+      <div ref={progress} className="reading-progress" aria-hidden="true" />
       <header
         className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
           scrolled
@@ -146,7 +147,6 @@ export function Navbar() {
           </div>
         </div>
 
-        <div ref={progress} className="reading-progress" aria-hidden="true" />
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div

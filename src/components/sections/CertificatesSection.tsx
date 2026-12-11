@@ -69,13 +69,13 @@ export function CertificatesSection() {
                     : "border-[#4b2028]/12 bg-[#e0d5b8] text-[#72575a] hover:border-[#a35d64]/50 hover:text-[#4b2028]"
                 }`}
               >
-                {cat.label[locale]}
+                {cat.label[locale]}{cat.id === "all" ? ` (${certificates.length})` : ""}
               </button>
             );
           })}
         </div>
 
-        {/* 16 Credentials Grid */}
+        {/* Credentials Grid */}
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((cert) => {
             const isExpanded = expandedId === cert.id;

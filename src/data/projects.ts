@@ -6,7 +6,7 @@ export const projects: ProjectEntry[] = [
     slug: "murattab",
     featured: true,
     visualKind: "murattab",
-    image: { src: "/images/projects/murattab.webp", alt: { en: "Official Murattab application logo", ar: "الشعار الرسمي لتطبيق مرتب" } },
+    image: { src: "/images/projects/murattab-dashboard.webp", conceptual: true, alt: { en: "Murattab smart university schedule interface concept", ar: "تصور واجهة تطبيق مرتب لتنظيم الجدول الجامعي" } },
     name: {
       en: "Murattab — Smart University Schedule Organizer",
       ar: "مرتب — منظم الجدول الجامعي الذكي",
@@ -289,6 +289,7 @@ export const projects: ProjectEntry[] = [
     slug: "mb-barber-shop",
     featured: false,
     visualKind: "mb-barber",
+    image: { src: "/images/projects/mb-barber.webp", conceptual: true, alt: { en: "MB Barber Shop website design concept", ar: "تصور تصميم موقع MB Barber Shop للحلاقة" } },
     name: {
       en: "MB Barber Shop",
       ar: "MB Barber Shop — تجربة حجز ثنائية اللغة",
