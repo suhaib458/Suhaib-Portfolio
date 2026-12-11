@@ -6,7 +6,7 @@ import { GitHubIcon } from "@/components/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import type { ProjectEntry } from "@/data/types";
 import { getTranslations } from "@/data/translations";
-import { ProjectVisual } from "@/components/interactive/ProjectVisual";
+import { ProjectMedia } from "@/components/ProjectMedia";
 
 interface ProjectCaseStudyModalProps {
   project: ProjectEntry | null;
@@ -90,7 +90,7 @@ export function ProjectCaseStudyModal({
 
         {/* Conceptual Preview */}
         <div className="my-6">
-          <ProjectVisual kind={project.visualKind} />
+          <ProjectMedia project={project} />
         </div>
 
         {/* Body Sections */}

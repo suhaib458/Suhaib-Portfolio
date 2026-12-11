@@ -7,7 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { projects } from "@/data/projects";
 import type { ProjectEntry } from "@/data/types";
 import { getTranslations } from "@/data/translations";
-import { ProjectVisual } from "@/components/interactive/ProjectVisual";
+import { ProjectMedia } from "@/components/ProjectMedia";
 import { ProjectCaseStudyModal } from "@/components/ProjectCaseStudyModal";
 
 export function ProjectsSection() {
@@ -49,7 +49,7 @@ export function ProjectsSection() {
                 <div
                   className={`min-w-0 lg:col-span-6 ${isEven ? "lg:order-2" : ""}`}
                 >
-                  <ProjectVisual kind={project.visualKind} />
+                  <ProjectMedia project={project} />
                 </div>
 
                 <div
@@ -131,7 +131,7 @@ export function ProjectsSection() {
                 className="flex flex-col justify-between rounded-2xl border border-[#4b2028]/10 bg-[#e9e1cb] p-5 transition-colors hover:border-[#a35d64]/45"
               >
                 <div>
-                  <ProjectVisual kind={project.visualKind} compact />
+                  <ProjectMedia project={project} compact />
 
                   <div className="mt-4 flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] uppercase tracking-wider text-[#a35d64]">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Globe, Menu, X, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profile } from "@/data/profile";
@@ -12,6 +12,8 @@ export function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -31,6 +33,24 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress.current) progress.current.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'));
+      let id = '';
+      for (const section of sections) if (section.getBoundingClientRect().top <= 160) id = section.id;
+      setActiveSection(id);
+    };
+    const request = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    const observer = new ResizeObserver(request); observer.observe(document.body);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('scroll', request); window.removeEventListener('resize', request); };
+  }, []);
   const navItems = [
     { href: "#about", label: t.nav.about },
     { href: "#skills", label: t.nav.skills },
@@ -79,7 +99,8 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-3 py-2 text-sm text-[#72575a] transition-colors hover:bg-[#4b2028]/5 hover:text-[#4b2028]"
+                aria-current={activeSection === item.href.slice(1) ? "location" : undefined}
+                className="nav-section-link rounded-lg px-3 py-2 text-sm text-[#72575a] transition-colors"
               >
                 {item.label}
               </a>
@@ -125,6 +146,7 @@ export function Navbar() {
           </div>
         </div>
 
+        <div ref={progress} className="reading-progress" aria-hidden="true" />
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div

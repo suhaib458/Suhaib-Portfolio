@@ -45,6 +45,7 @@ export interface ProjectEntry {
   slug: string;
   featured: boolean;
   visualKind: ProjectVisualKind;
+  image?: { src: string; alt: LocalizedText; conceptual?: boolean };
   name: LocalizedText;
   tagline: LocalizedText;
   category: LocalizedText;

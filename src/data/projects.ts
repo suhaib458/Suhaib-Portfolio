@@ -6,6 +6,7 @@ export const projects: ProjectEntry[] = [
     slug: "murattab",
     featured: true,
     visualKind: "murattab",
+    image: { src: "/images/projects/murattab.webp", alt: { en: "Official Murattab application logo", ar: "الشعار الرسمي لتطبيق مرتب" } },
     name: {
       en: "Murattab — Smart University Schedule Organizer",
       ar: "مرتب — منظم الجدول الجامعي الذكي",
@@ -67,7 +68,7 @@ export const projects: ProjectEntry[] = [
       "PWA",
     ],
     status: {
-      en: "Public repository documented; live demo link withheld pending owner confirmation",
+      en: "Live app and public source repository",
       ar: "المستودع العام متاح على GitHub؛ رابط العرض الحي قيد اعتماد المالك",
     },
     disclaimer: {
@@ -85,13 +86,15 @@ export const projects: ProjectEntry[] = [
       ],
     },
     githubUrl: "https://github.com/suhaib458/murattab",
-    liveUrlApproved: false,
+    liveUrl: "https://murattab-pi.vercel.app",
+    liveUrlApproved: true,
   },
   {
     id: "finx",
     slug: "finx",
     featured: true,
     visualKind: "finx",
+    image: { src: "/images/projects/finx.webp", conceptual: true, alt: { en: "FinX financial dashboard interface concept", ar: "تصور واجهة لوحة المعلومات المالية لتطبيق FinX" } },
     name: {
       en: "FinX — AI-Powered Financial & Career Assistant",
       ar: "FinX — المساعد المالي والمهني المدعوم بالذكاء الاصطناعي",
@@ -164,6 +167,7 @@ export const projects: ProjectEntry[] = [
     slug: "finx-marketing",
     featured: false,
     visualKind: "finx-marketing",
+    image: { src: "/images/projects/finx-marketing.webp", alt: { en: "FinX Marketing homepage", ar: "الواجهة الرئيسية لمنصة FinX Marketing" } },
     name: {
       en: "FinX Marketing",
       ar: "FinX Marketing — منصة التسويق الذكي",
@@ -214,7 +218,8 @@ export const projects: ProjectEntry[] = [
       ar: "مستودع عام موثق على GitHub",
     },
     githubUrl: "https://github.com/suhaib458/FinX-Marketing",
-    liveUrlApproved: false,
+    liveUrl: "https://fin-x-marketing.vercel.app/",
+    liveUrlApproved: true,
   },
   {
     id: "athar",

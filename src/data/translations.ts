@@ -52,7 +52,7 @@ export const translations = {
     },
     projects: {
       index: "04 / FEATURED WORK & PROJECTS",
-      heading: "Selected Work",
+      heading: "Project",
       subtitle:
         "From Arabic-first student software to competition prototypes and bilingual web experiences.",
       featuredLabel: "Featured Case Study",
@@ -200,7 +200,7 @@ export const translations = {
     },
     projects: {
       index: "04 / المشاريع ودراسات الحالة",
-      heading: "مشاريع مختارة",
+      heading: "المشاريع",
       subtitle:
         "من تطبيقات الطلبة العربية إلى نماذج المسابقات التقنية والمواقع ثنائية اللغة.",
       featuredLabel: "دراسة حالة رئيسية",
