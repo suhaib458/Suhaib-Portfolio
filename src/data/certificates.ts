@@ -346,4 +346,24 @@ export const certificates: CertificateEntry[] = [
       "ar": "رابط Credly مزوّد من المالك؛ تعذّر التحقق العام من بيانات المستلم."
     }
   },
+  {
+    "id": 18,
+    "title": "C++ Essentials 1",
+    "issuer": "Cisco",
+    "type": "digital-badge",
+    "category": "programming",
+    "issueDate": null,
+    "credentialId": "b14cfed7-5b80-4e74-a8a9-5c62dc8b8551",
+    "url": "https://www.credly.com/earner/earned/badge/b14cfed7-5b80-4e74-a8a9-5c62dc8b8551",
+    "imagePath": "/images/badges/cisco-cpp-essentials-1.webp",
+    "imageAlt": {
+      "en": "Cisco Networking Academy badge for C++ Essentials 1",
+      "ar": "شارة أكاديمية سيسكو للشبكات: أساسيات C++ 1"
+    },
+    "verificationStatus": "requires-login",
+    "verificationNote": {
+      "en": "Owner-provided Credly earner link; public recipient verification was unavailable.",
+      "ar": "رابط Credly مزوّد من المالك؛ تعذّر التحقق العام من بيانات المستلم."
+    }
+  },
 ];

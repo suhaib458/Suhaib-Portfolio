@@ -42,6 +42,9 @@ export const profile = {
   social: {
     linkedin: "https://www.linkedin.com/in/suhaib-abu-afifeh",
     github: "https://github.com/suhaib458",
+    instagram: "https://www.instagram.com/suhaib.s6/",
+    whatsapp: "https://wa.me/962793050551",
+    facebook: "https://www.facebook.com/suhaib.abuafefa.35/",
   },
   portrait: {
     src: "/images/suhaib-portrait.jpg",

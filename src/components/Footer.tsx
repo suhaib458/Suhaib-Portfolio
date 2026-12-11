@@ -1,7 +1,7 @@
 "use client";
 
 import { Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { GitHubIcon, LinkedInIcon, InstagramIcon, WhatsAppIcon, FacebookIcon } from "@/components/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import { profile } from "@/data/profile";
 import { getTranslations } from "@/data/translations";
@@ -23,7 +23,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={`mailto:${profile.email}`}
             aria-label={`Email ${profile.displayName[locale]}`}
@@ -49,6 +49,9 @@ export function Footer() {
           >
             <GitHubIcon className="h-4 w-4" />
           </a>
+          <a href={profile.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#4b2028]/12 bg-[#e0d5b8] text-[#72575a] transition-colors hover:border-[#8f001a] hover:text-[#8f001a]"><InstagramIcon className="h-4 w-4" /></a>
+          <a href={profile.social.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#4b2028]/12 bg-[#e0d5b8] text-[#72575a] transition-colors hover:border-[#8f001a] hover:text-[#8f001a]"><WhatsAppIcon className="h-4 w-4" /></a>
+          <a href={profile.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#4b2028]/12 bg-[#e0d5b8] text-[#72575a] transition-colors hover:border-[#8f001a] hover:text-[#8f001a]"><FacebookIcon className="h-4 w-4" /></a>
         </div>
       </div>
     </footer>
