@@ -5,7 +5,6 @@ import {
   Check,
   Copy,
   ExternalLink,
-  Info,
   Mail,
   Send,
 } from "lucide-react";
@@ -39,7 +38,9 @@ export function ContactSection({
     subject?: string;
     message?: string;
   }>({});
-  const [draftNote, setDraftNote] = useState("");
+  const [sendState, setSendState] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [sendNote, setSendNote] = useState("");
+  const [website, setWebsite] = useState("");
 
   const handleCopyEmail = async () => {
     try {
@@ -52,9 +53,11 @@ export function ContactSection({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setDraftNote("");
+    if (sendState === "sending") return;
+    setSendNote("");
+    setSendState("idle");
 
     const nextErrors: typeof errors = {};
     if (!name.trim()) nextErrors.name = t.contact.errors.nameRequired;
@@ -67,12 +70,22 @@ export function ContactSection({
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const mailSubject = encodeURIComponent(subject.trim());
-    const mailBody = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:${profile.email}?subject=${mailSubject}&body=${mailBody}`;
-    setDraftNote(t.contact.draftOpened);
+    setSendState("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message, website }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) {
+        setSendState("error");
+        setSendNote(data.error === "rate_limit" ? t.contact.rateLimit : data.error === "activation_required" ? t.contact.activationRequired : t.contact.sendFailed);
+        return;
+      }
+      setSendState("success"); setSendNote(t.contact.sendSuccess);
+      setName(""); setEmail(""); setMessage(""); onSubjectChange("");
+    } catch { setSendState("error"); setSendNote(t.contact.sendFailed); }
   };
 
   return (
@@ -175,22 +188,17 @@ export function ContactSection({
             </div>
           </div>
 
-          {/* Right Column: Honest Mailto Draft Composer */}
+          {/* Right Column: Direct Contact Form */}
           <div className="min-w-0 lg:col-span-7">
             <div className="rounded-2xl border border-[#4b2028]/12 bg-[#e9e1cb] p-6 sm:p-8">
               <h3 className="font-display text-2xl font-bold text-[#4b2028]">
                 {t.contact.formTitle}
               </h3>
 
-              <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[#a35d64]/30 bg-[#a35d64]/10 p-3.5 text-xs leading-relaxed text-[#4b2028]/90">
-                <Info
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#a35d64]"
-                  aria-hidden="true"
-                />
-                <p>{t.contact.formHonestNotice}</p>
-              </div>
+              <p className="mt-3 text-sm leading-relaxed text-[#72575a]">{t.contact.formNotice}</p>
 
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+              <form onSubmit={handleSubmit} noValidate aria-busy={sendState === "sending"} className="mt-6 space-y-4">
+                <div hidden aria-hidden="true"><label htmlFor="contact-website">Website</label><input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)} /></div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -201,6 +209,7 @@ export function ContactSection({
                     </label>
                     <input
                       id="contact-name"
+                      maxLength={100}
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -222,6 +231,7 @@ export function ContactSection({
                     </label>
                     <input
                       id="contact-email"
+                      maxLength={254}
                       type="email"
                       dir="ltr"
                       value={email}
@@ -245,6 +255,7 @@ export function ContactSection({
                   </label>
                   <input
                     id="contact-subject"
+                      maxLength={150}
                     type="text"
                     value={subject}
                     onChange={(e) => onSubjectChange(e.target.value)}
@@ -266,6 +277,7 @@ export function ContactSection({
                   </label>
                   <textarea
                     id="contact-message"
+                      maxLength={5000}
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -281,18 +293,20 @@ export function ContactSection({
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#8f001a] px-6 py-3 text-sm font-semibold text-[#fff5df] transition-colors hover:bg-[#690013]"
+                    disabled={sendState === "sending"}
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#8f001a] px-6 py-3 text-sm font-semibold text-[#fff5df] transition-colors hover:bg-[#690013] disabled:opacity-60 disabled:cursor-wait"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
-                    <span>{t.contact.submitBtn}</span>
+                    <span>{sendState === "sending" ? t.contact.sending : t.contact.submitBtn}</span>
                   </button>
 
-                  {draftNote && (
+                  {sendNote && (
                     <p
+                      role={sendState === "error" ? "alert" : "status"}
                       aria-live="polite"
                       className="text-xs font-medium text-[#8f001a]"
                     >
-                      {draftNote}
+                      {sendNote}
                     </p>
                   )}
                 </div>

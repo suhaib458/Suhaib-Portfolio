@@ -29,3 +29,6 @@ Edit `src/data/certificates.ts`:
 Edit `src/data/services.ts`:
 - Toggle `visible: false` to hide a service without deleting it.
 - Edit English and Arabic titles or descriptions directly.
+
+## 6. Contact delivery
+The form posts to `/api/contact`, which validates fields and sends through FormSubmit to `profile.email`. The recipient must activate the first FormSubmit confirmation email. This is not a mailto form. Check the Inbox and Spam folders for activation, then send a test and verify receipt. No API key is stored in the browser. The route enforces an origin check, field/body size limits, a honeypot, and a best-effort per-instance 60-second cooldown; provider filtering supplements these controls. A provider acceptance does not guarantee inbox delivery. Changing the recipient or public domain may require activation again.
