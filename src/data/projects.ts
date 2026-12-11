@@ -226,6 +226,7 @@ export const projects: ProjectEntry[] = [
     slug: "athar",
     featured: false,
     visualKind: "athar",
+    image: {"src":"/images/projects/athar.webp","alt":{"en":"ATHAR legislative impact analysis homepage","ar":"الصفحة الرئيسية لمشروع أثر لتحليل الأثر التشريعي"}},
     name: {
       en: "ATHAR | أثَر",
       ar: "أثَر | ATHAR",
@@ -280,7 +281,8 @@ export const projects: ProjectEntry[] = [
       ar: "هذا المشروع نموذج أولي لدعم المراجعة فقط؛ لا يُعد بديلاً عن المحامي ولا يمثل تشريعاً رسمياً، ويعتمد عرضه الحالي على محرك قواعد حتمي وليس على نموذج ذكاء اصطناعي قانوني حي.",
     },
     githubUrl: "https://github.com/suhaib458/athar",
-    liveUrlApproved: false,
+    liveUrl: "https://athar-ai-github-repo.vercel.app/",
+    liveUrlApproved: true,
   },
   {
     id: "mb-barber-shop",
@@ -348,6 +350,7 @@ export const projects: ProjectEntry[] = [
     slug: "ranosh-casting",
     featured: false,
     visualKind: "ranosh",
+    image: {"src":"/images/projects/ranosh.webp","alt":{"en":"Ranosh Casting Agency homepage","ar":"الصفحة الرئيسية لوكالة رنوش كاستنق"}},
     name: {
       en: "Ranosh Casting Agency",
       ar: "وكالة رنوش للكاستينج (Ranosh Casting Agency)",
@@ -394,21 +397,18 @@ export const projects: ProjectEntry[] = [
     },
     technologies: ["React", "TypeScript", "Responsive Web Design"],
     status: {
-      en: "CV Project · Live URL pending independent verification",
-      ar: "مشروع موثق في السيرة · الرابط الحي بانتظار التحقق المباشر",
+      en: "Public website",
+      ar: "موقع متاح على الإنترنت",
     },
     liveUrl: "https://m-r-cast-new.vercel.app/",
-    liveUrlApproved: false,
-    liveUrlNote: {
-      en: "The provided Vercel URL could not be reached from the build check environment (TLS connection reset), so the live link is withheld here until verified.",
-      ar: "تعذّر الوصول إلى رابط Vercel المزود من بيئة الفحص (انقطاع اتصال TLS)، لذا تم إبقاء الرابط الحي قيد المراجعة حتى التأكد منه.",
-    },
+    liveUrlApproved: true,
   },
   {
     id: "mohammad-joudeh",
     slug: "mohammad-joudeh",
     featured: false,
     visualKind: "joudeh",
+    image: {"src":"/images/projects/joudeh.webp","alt":{"en":"Mohammad Joudeh actor and commercial model portfolio","ar":"معرض أعمال محمد جودة للتمثيل والإعلانات"}},
     name: {
       en: "Mohammad Joudeh — Actor & Commercial Model",
       ar: "محمد جودة — موقع ممثل وعارض إعلانات",
@@ -466,6 +466,7 @@ export const projects: ProjectEntry[] = [
     slug: "haneen-baccouch",
     featured: false,
     visualKind: "baccouch",
+    image: {"src":"/images/projects/baccouch.webp","alt":{"en":"Haneen Baccouch editorial personal showcase","ar":"موقع حنين بكوش الشخصي"}},
     name: {
       en: "Haneen Baccouch — Editorial Personal Showcase",
       ar: "حنين بكّوش — واجهة عرض شخصية",
