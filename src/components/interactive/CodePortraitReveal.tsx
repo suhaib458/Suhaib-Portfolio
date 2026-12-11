@@ -275,11 +275,6 @@ export function CodePortraitReveal() {
 10101001 11001010 01010011`}
             </pre>
 
-            <div className="relative z-10 mt-6 rounded-xl border border-[#4b2028]/10 bg-[#e0d5b8]/90 px-4 py-3 backdrop-blur">
-              <p className="text-xs leading-relaxed text-[#72575a]">
-                {t.about.portraitIdleHint}
-              </p>
-            </div>
           </div>
 
           {/* Canvas Particle Assembly Layer */}
