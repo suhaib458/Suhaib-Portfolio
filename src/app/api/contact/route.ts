@@ -1,10 +1,11 @@
+import { Resend } from "resend";
 import { profile } from "@/data/profile";
 
 export const runtime = "nodejs";
 const attempts = new Map<string, number>();
 const MAX_BYTES = 16_384;
 
-// A per-instance cooldown supplements the provider's own spam filtering.
+// Best-effort per-instance cooldown, combined with validation and a honeypot.
 export async function POST(request: Request) {
   const respond = (error: string, status: number) => Response.json({ error }, { status });
   if (request.headers.get("origin") !== new URL(request.url).origin) {
@@ -42,18 +43,18 @@ export async function POST(request: Request) {
   if (attempts.has(ip)) return respond("rate_limit", 429);
   if (attempts.size > 5000) return respond("rate_limit", 429);
   attempts.set(ip, now);
+  if (!process.env.RESEND_API_KEY) return respond("not_configured", 503);
   try {
-    const upstream = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json", Referer: `${new URL(request.url).origin}/` },
-      body: JSON.stringify({ name, email, message, _subject: `Portfolio: ${subject}`, _replyto: email, _template: "table" }),
-      signal: AbortSignal.timeout(15_000),
-    });
-    const result = await upstream.json();
-    if (!upstream.ok || !(result.success === true || result.success === "true")) {
-      const activation = /activat|confirm.*email/i.test(String(result.message ?? ""));
-      return respond(activation ? "activation_required" : "provider_error", 502);
-    }
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { data, error } = await resend.emails.send({
+      from: process.env.CONTACT_FROM_EMAIL || "Suhaib Portfolio <onboarding@resend.dev>",
+      to: [profile.email],
+      replyTo: email,
+      subject: `Portfolio: ${subject}`,
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    }, { signal: AbortSignal.timeout(15_000) });
+    if (error || !data?.id) return respond("provider_error", 502);
+    console.info("Contact email accepted", { emailId: data.id });
     return Response.json({ ok: true });
   } catch { return respond("provider_error", 502); }
 }
