@@ -47,10 +47,10 @@ export const profile = {
     facebook: "https://www.facebook.com/suhaib.abuafefa.35/",
   },
   portrait: {
-    src: "/images/suhaib-portrait-20261212.webp",
+    src: "/images/suhaib-portrait-20261217.webp",
     alt: {
-      en: "Portrait of Suhaib Abuafifeh in a white shirt in front of a presentation screen",
-      ar: "صورة صهيب أبو عفيفه بقميص أبيض أمام شاشة عرض",
+      en: "Portrait of Suhaib Abuafifeh in a dark suit and burgundy tie against a warm dark background",
+      ar: "صورة صهيب أبو عفيفه ببدلة داكنة وربطة عنق عنابية أمام خلفية داكنة",
     } satisfies LocalizedText,
   },
   /**

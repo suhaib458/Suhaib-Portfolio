@@ -9,6 +9,7 @@ export const certificateCategories: {
   { id: "data-science", label: { en: "Data Science & Analytics", ar: "علم البيانات والتحليل" } },
   { id: "programming", label: { en: "Programming", ar: "البرمجة" } },
   { id: "networking", label: { en: "Networking", ar: "الشبكات" } },
+  { id: "operating-systems", label: { en: "Operating Systems", ar: "أنظمة التشغيل" } },
   { id: "cloud", label: { en: "Cloud", ar: "الحوسبة السحابية" } },
   { id: "ai-tools", label: { en: "AI Tools", ar: "أدوات الذكاء الاصطناعي" } },
 ];
@@ -364,6 +365,26 @@ export const certificates: CertificateEntry[] = [
     "verificationNote": {
       "en": "Owner-provided Credly earner link; public recipient verification was unavailable.",
       "ar": "رابط Credly مزوّد من المالك؛ تعذّر التحقق العام من بيانات المستلم."
+    }
+  },
+  {
+    "id": 19,
+    "title": "Operating Systems Basics",
+    "issuer": "Cisco",
+    "type": "digital-badge",
+    "category": "operating-systems",
+    "issueDate": null,
+    "credentialId": "1e95e3f1-1aac-4d78-a6f9-602cf493fa56",
+    "url": "https://www.credly.com/earner/earned/badge/1e95e3f1-1aac-4d78-a6f9-602cf493fa56",
+    "imagePath": "/images/badges/cisco-operating-systems-basics.webp",
+    "imageAlt": {
+      "en": "Cisco Networking Academy badge for Operating Systems Basics",
+      "ar": "شارة أكاديمية سيسكو للشبكات: أساسيات أنظمة التشغيل"
+    },
+    "verificationStatus": "requires-login",
+    "verificationNote": {
+      "en": "Owner-provided Credly earner link; Credly sign-in may be required to view the credential.",
+      "ar": "رابط اعتماد Credly مقدّم من صاحب الموقع؛ قد يتطلب عرض الاعتماد تسجيل الدخول."
     }
   },
 ];

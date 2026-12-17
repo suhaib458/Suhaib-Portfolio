@@ -73,6 +73,7 @@ export type CertificateCategory =
   | "ai-ml"
   | "data-science"
   | "programming"
+  | "operating-systems"
   | "networking"
   | "cloud"
   | "ai-tools";
