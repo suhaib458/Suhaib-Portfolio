@@ -19,7 +19,12 @@ test("production HTML, localization, metadata, schema, sitemap, links and indexa
     let ready=false; for(let i=0;i<60;i++){ try { if((await fetch(base+"/robots.txt")).ok) {ready=true;break;} } catch {} await new Promise(r=>setTimeout(r,500)); } assert.ok(ready,"server ready");
     const robots=await fetchPage("/robots.txt");assert.match(robots,/Allow: \/\s/);assert.match(robots,/Disallow: \/api\//);assert.ok(robots.includes(canonical+"/sitemap.xml"));
     const sitemap=await fetchPage("/sitemap.xml");
-    const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,22);assert.equal(new Set(urls).size,urls.length);
+    const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,18);assert.equal(new Set(urls).size,urls.length);
+    const removed=["datamind","personal-portfolio"];
+    for(const slug of removed)for(const prefix of ["","/ar"]){
+      assert.ok(!urls.includes(canonical+prefix+"/projects/"+slug),"withdrawn project absent from sitemap");
+      assert.equal((await fetch(base+prefix+"/projects/"+slug)).status,404,"withdrawn project route");
+    }
     const titles=new Set(), descriptions=new Set(), htmls=new Map(), images=new Set();
     for(const url of urls){
       const path=new URL(url).pathname;const html=await fetchPage(path);htmls.set(path,html);
@@ -53,6 +58,18 @@ test("production HTML, localization, metadata, schema, sitemap, links and indexa
       assert.ok(tags(htmls.get(home),"a").some(a=>attr(a,"href")===path),path+" linked from home");
     }
     for(const image of images){assert.ok(fs.existsSync("public"+image),image);const r=await fetch(base+image);assert.equal(r.status,200,image);await r.arrayBuffer();}
+    const cvPath="/cv/Suhaib_Abuafifeh_CV.pdf";
+    for(const home of ["/","/ar"]){
+      const html=htmls.get(home);
+      for(const slug of removed)assert.ok(!tags(html,"a").some(a=>(attr(a,"href")||"").includes("/projects/"+slug)),home+" has no withdrawn project links");
+      const section=html.slice(html.indexOf('id="contact"'));
+      assert.ok(tags(section,"a").some(a=>attr(a,"href")==="#contact-name"),home+" conversation CTA");
+      assert.ok(tags(section,"a").some(a=>attr(a,"href")===cvPath&&/\bdownload(?:=|\s|>)/.test(a)),home+" contact CV download");
+    }
+    const cv=await fetch(base+cvPath);assert.equal(cv.status,200);assert.match(cv.headers.get("content-type")||"",/application\/pdf/i);
+    assert.match(cv.headers.get("content-disposition")||"",/attachment/i);
+    assert.equal(cv.headers.get("x-robots-tag"),"noindex");
+    assert.deepEqual(Buffer.from(await cv.arrayBuffer()),fs.readFileSync("public"+cvPath),"download must match original PDF bytes");
     assert.equal((await fetch(base+"/projects/unknown-project")).status,404);
     assert.equal((await fetch(base+"/ar/projects/unknown-project")).status,404);
     if(server){for(const host of ["suhaib-abuafifeh.vercel.app","suhaib-portfolio-omega.vercel.app"]){

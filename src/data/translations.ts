@@ -115,6 +115,7 @@ export const translations = {
     contact: {
       index: "08 / CONTACT",
       heading: "Let’s build it together.",
+      startConversation: "Start a conversation",
       subtitle:
         "Whether you have a project, an internship opportunity, or an idea to discuss, I’d love to hear from you.",
       copyEmail: "Copy Email",
@@ -266,6 +267,7 @@ export const translations = {
     contact: {
       index: "08 / التواصل",
       heading: "لنبنِ شيئًا مميزًا معًا.",
+      startConversation: "ابدأ محادثة",
       subtitle:
         "سواء كان لديك مشروع أو فرصة تدريب أو فكرة ترغب بمناقشتها، يسعدني التواصل معك.",
       copyEmail: "نسخ البريد",

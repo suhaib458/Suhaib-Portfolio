@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import {
+  ArrowUpRight,
   Check,
   Copy,
+  Download,
   ExternalLink,
   Mail,
   Send,
@@ -103,6 +105,19 @@ export function ContactSection({
             <p className="mt-4 text-base leading-relaxed text-[#72575a] sm:text-lg">
               {t.contact.subtitle}
             </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#contact-name" className="editorial-button">
+                {t.contact.startConversation}
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+              {profile.cv.approved && profile.cv.path && (
+                <a href={profile.cv.path} download className="editorial-outline-button">
+                  {t.hero.downloadCv}
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+            </div>
 
             {/* Email Card + Copy Button */}
             <div className="mt-8 rounded-2xl border border-[#4b2028]/12 bg-[#e9e1cb] p-5">
@@ -215,7 +230,7 @@ export function ContactSection({
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t.contact.namePlaceholder}
                       aria-invalid={Boolean(errors.name)}
-                      className="min-h-[46px] w-full rounded-xl border border-[#4b2028]/14 bg-[#e6ddc2] px-4 py-2.5 text-sm text-[#4b2028] placeholder:text-[#72575a]/50 focus:border-[#8f001a] focus:outline-none"
+                      className="min-h-[46px] w-full scroll-mt-28 rounded-xl border border-[#4b2028]/14 bg-[#e6ddc2] px-4 py-2.5 text-sm text-[#4b2028] placeholder:text-[#72575a]/50 focus:border-[#8f001a] focus:outline-none"
                     />
                     {errors.name && (
                       <p className="mt-1 text-xs text-[#a35d64]">{errors.name}</p>

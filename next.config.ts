@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [{ source: "/cv/Suhaib_Abuafifeh_CV.pdf", headers: [
+      { key: "Content-Disposition", value: 'attachment; filename="Suhaib_Abuafifeh_CV.pdf"' },
+      { key: "X-Robots-Tag", value: "noindex" },
+    ] }];
+  },
   async redirects() {
     return ["suhaib-abuafifeh.vercel.app", "suhaib-portfolio-omega.vercel.app"].map((host) => ({
       source: "/:path*",

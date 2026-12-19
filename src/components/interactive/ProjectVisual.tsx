@@ -53,12 +53,6 @@ export function ProjectVisual({ kind, compact = false }: ProjectVisualProps) {
               }
         }
       >
-        {(kind === "datamind" || kind === "portfolio") && (
-          <div className="w-full max-w-[280px] rounded-xl border border-[#8f001a]/25 bg-[#e9e1cb] p-4 text-center">
-            <p className="font-mono text-xs text-[#8f001a]">{kind === "datamind" ? "DATAMIND · PLANNED WORKFLOW" : "SUHAIB · PORTFOLIO"}</p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-mono">{(kind === "datamind" ? ["DATA", "CLEAN", "ANALYZE", "EVALUATE"] : ["EN / AR", "PROJECTS", "CONTACT"]).map((step) => <span key={step} className="rounded border border-[#8f001a]/25 px-2 py-2">{step}</span>)}</div>
-          </div>
-        )}
         {kind === "murattab" && (
           <svg viewBox="0 0 360 220" className="h-full w-full max-w-[340px]">
             <rect

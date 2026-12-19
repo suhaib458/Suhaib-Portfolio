@@ -145,6 +145,8 @@ header button{border-radius:999px!important;background:transparent!important}
 .hero-actions{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:30px;font-size:16px}
 .editorial-button{background:var(--burgundy);color:#fff5df;border:1px solid var(--burgundy);padding:11px 25px;border-radius:999px;display:inline-flex;gap:16px;align-items:center;transition:background .2s}
 .editorial-button:hover{background:#650013}
+.editorial-outline-button{color:var(--burgundy);border:1px solid var(--burgundy);border-radius:999px;padding:11px 22px;display:inline-flex;align-items:center;gap:12px;transition:background .2s,color .2s}
+.editorial-outline-button:hover{background:var(--burgundy);color:#fff5df}
 .editorial-link{display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding-block:8px;color:var(--burgundy)}
 .tool-ribbon{display:flex;justify-content:space-around;align-items:center;gap:32px;overflow:hidden;background:var(--burgundy);color:var(--paper);padding:16px 24px}
 .tool-ribbon>span{font-family:var(--font-hikayat),Georgia,serif;display:flex;gap:30px;align-items:center;font-size:30px;font-weight:700;white-space:nowrap}

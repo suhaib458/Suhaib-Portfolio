@@ -112,3 +112,9 @@ No numeric ranking promise, traffic estimate, paid service, invented credentials
 These are one lab run, not a guaranteed visitor experience, ranking or 75th-percentile field assessment. The existing muted text colors and footer text are flagged for contrast; the palette was preserved to honor the existing visual identity. Increase text contrast in a future accessibility pass if approved. No pre-change Lighthouse run is available, so the score uplift cannot be quantified. Other localized and project routes were validated for indexability; they were not independently Lighthouse-scored.
 
 The release report-only follow-up does not change executable site code.
+
+## 8. Owner-directed content update — 19 December 2026
+
+The owner temporarily withdrew two case studies. The current sitemap now lists **18 canonical routes (eight projects and the two homepages)**, rather than the historical 22 URLs documented above. Withdrawn routes in both languages return HTTP 404 and are no longer internally linked. Previous Search Console counts describe the earlier release and may take time to refresh.
+
+The supplied, unmodified public CV PDF is now downloadable from the contact area alongside the conversation CTA and from the existing hero CTA. The file responds with an attachment header and a noindex directive; this does not restrict public downloads.

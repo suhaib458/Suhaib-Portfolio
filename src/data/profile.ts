@@ -58,8 +58,8 @@ export const profile = {
    * and set cvPath to that file (e.g., "/cv/suhaib-abuafifeh-cv.pdf").
    */
   cv: {
-    approved: false,
-    path: "",
+    approved: true,
+    path: "/cv/Suhaib_Abuafifeh_CV.pdf",
   },
   heroIntro: {
     en: "I’m Suhaib Abuafifeh, an AI & Data Science student at Tafila Technical University. I build digital products and explore how artificial intelligence can turn real-world challenges into useful experiences.",
