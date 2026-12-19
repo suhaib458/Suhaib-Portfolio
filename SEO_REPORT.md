@@ -57,13 +57,13 @@ Local production build: passed. ESLint: 0 errors and warnings. TypeScript: passe
 
 The external project URLs were retained as previously approved; not all could be fetched by the current environment, so their third-party availability was not re-certified. The sitemap and local assets were tested; this is not a full Google rich-result validator or a full accessibility certification.
 
-**Performance evidence:** the static English homepage contains 182,726 HTML characters (before 174,791, due to two new project cards and indexable links). Font preloads dropped to two. Compressed image savings are measured from file bytes, not an invented Lighthouse score. The GSC Core Web Vitals report has no data; independent Lighthouse/PageSpeed mobile and desktop LCP/INP/CLS scores remain unverified. Targets: LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1 at 75th percentile. INP requires interaction/field data. Run [PageSpeed Insights](https://pagespeed.web.dev/) for both home languages and an example case study after release, and review GSC field metrics as traffic accumulates.
+**Performance evidence:** the static English homepage contains 182,726 HTML characters (before 174,791, due to two new project cards and indexable links). Font preloads dropped to two. Compressed image savings are measured from file bytes, not whole-page traffic. The production English homepage was then measured in PageSpeed Insights (see release addendum). Targets: LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1 at 75th percentile. INP requires interaction/field data. Review GSC field metrics as traffic accumulates and repeat lab tests for the Arabic homepage and project routes.
 
 ## 4. Search Console, Bing and analytics
 
-The existing Google domain property is accessible and already reports an indexed homepage. Sitemap submission and reindex request are recorded after production verification in the release addendum below. Indexing requests are not guarantees of inclusion or ranking.
+The existing Google domain property is accessible and already reports an indexed homepage; the new sitemap is submitted and successfully read. Manual indexing requests were attempted but Search Console returned a temporary request error. The precise results are in the release addendum below. Indexing requests are not guarantees of inclusion or ranking.
 
-Bing Webmaster Tools has not been verified; no new account or IndexNow key was created without approval. If the existing account is available, import the verified Google property or submit the canonical sitemap there. The site uses crawlable HTML and standards-based structured data rather than AI-specific ranking tricks. No crawler-blocking rules were added for public content.
+Bing Webmaster Tools opened to its public sign-in page rather than an authenticated dashboard; no new account or IndexNow key was created without approval. If the existing account is available, import the verified Google property or submit the canonical sitemap there. The site uses crawlable HTML and standards-based structured data rather than AI-specific ranking tricks. No crawler-blocking rules were added for public content.
 
 Vercel Web Analytics was disabled before work. Custom events require a paid plan on Hobby; no paid analytics or billing changes were made. Google Search Console is a free, existing search-impression/click source. If a free privacy-reviewed analytics solution is chosen, measure page views, project visits, case-study opens, outbound project clicks, language switches, credential clicks and successful (not attempted) contact submissions. Do not send email addresses, phone numbers, contact messages, names, or query strings as telemetry. No tracking script or extra database was introduced in this release. Current Vercel pricing: https://vercel.com/docs/analytics/limits-and-pricing and https://vercel.com/docs/speed-insights/limits-and-pricing.
 
@@ -84,6 +84,31 @@ Vercel Web Analytics was disabled before work. Custom events require a paid plan
 
 No numeric ranking promise, traffic estimate, paid service, invented credentials or change to the backup site.
 
-## 7. Production release addendum
+## 7. Production release addendum — 19 December 2026
 
-Pending production deployment and Search Console submission when this initial report is committed; live verification will be added separately.
+- Implementation committed to GitHub main as [3e41dc3](https://github.com/suhaib458/Suhaib-Portfolio/commit/3e41dc3d6dde3e2c2ae3080fe8975f13ad64c558).
+- GitHub Actions **Portfolio quality and SEO** [run 50530831453](https://github.com/suhaib458/Suhaib-Portfolio/actions/runs/50530831453) completed successfully.
+- Vercel production deployment reached READY for the implementation commit. Live `https://www.suhaib.app/`, `/ar`, `/projects/murattab`, `/ar/projects/datamind`, `/sitemap.xml`, and `/robots.txt` returned HTTP 200; the sitemap contained 22 URLs; canonical and actual English/Arabic HTML were verified. The original Vercel alias preserved the Arabic project path in a 308 redirect. No backup domain modification.
+- Google Search Console accepted `https://www.suhaib.app/sitemap.xml`. The sitemap subsequently showed **Success**, last read 19 Dec 2026, **22 discovered pages** and 0 videos. Discovery is not indexing.
+- The English homepage remains indexed. Inspection of `/ar` showed **Discovered — currently not indexed**. Both the homepage reindex and the Arabic home indexing request were attempted once; Google displayed “problem submitting your indexing request; try again later”. No repeated request loop. Let Google process the successful sitemap; try the affected URLs again later if appropriate.
+
+### Actual PageSpeed Insights production measurement
+
+[Official PageSpeed report](https://pagespeed.web.dev/analysis/https-www-suhaib-app/gy10b7qubf70gaofi41hc4?form_factor=desktop) — report created 19 December 2026, 22:40 Jordan time; Lighthouse 13.8.0, initial load of www homepage.
+
+| Metric | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 100/100 | 100/100 |
+| SEO | 100/100 | 100/100 |
+| Best practices | 100/100 | 100/100 |
+| Accessibility | 94/100 | 94/100 |
+| FCP | 1.052 s | 0.291 s |
+| LCP | 1.052 s | 0.291 s |
+| Total blocking time | 10 ms | 6 ms |
+| CLS | 0.01 | 0 |
+| Speed Index | 1.576 s | 0.720 s |
+| INP / actual field CWV | No data | No data |
+
+These are one lab run, not a guaranteed visitor experience, ranking or 75th-percentile field assessment. The existing muted text colors and footer text are flagged for contrast; the palette was preserved to honor the existing visual identity. Increase text contrast in a future accessibility pass if approved. No pre-change Lighthouse run is available, so the score uplift cannot be quantified. Other localized and project routes were validated for indexability; they were not independently Lighthouse-scored.
+
+The release report-only follow-up does not change executable site code.
