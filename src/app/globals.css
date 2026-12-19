@@ -101,7 +101,7 @@ html[lang="ar"] .font-display {
   }
 }
 
-/* Beige paper and burgundy ink — editorial redesign. */
+/* Beige paper and burgundy ink ? editorial redesign. */
 :root{--paper:#e6ddc2;--ink:#4b2028;--burgundy:#8f001a;--rule:rgba(75,32,40,.22)}
 @theme inline{--font-display:var(--font-hikayat),Georgia,serif;--font-sans:var(--font-thmanyah),Georgia,serif}
 body{font-size:18px;line-height:1.5}
@@ -147,6 +147,7 @@ header button{border-radius:999px!important;background:transparent!important}
 .editorial-button:hover{background:#650013}
 .editorial-outline-button{color:var(--burgundy);border:1px solid var(--burgundy);border-radius:999px;padding:11px 22px;display:inline-flex;align-items:center;gap:12px;transition:background .2s,color .2s}
 .editorial-outline-button:hover{background:var(--burgundy);color:#fff5df}
+#contact .editorial-button,#contact .editorial-outline-button{font-size:16px;line-height:1.4;padding:10px 14px;gap:8px;min-height:44px;white-space:nowrap}
 .editorial-link{display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding-block:8px;color:var(--burgundy)}
 .tool-ribbon{display:flex;justify-content:space-around;align-items:center;gap:32px;overflow:hidden;background:var(--burgundy);color:var(--paper);padding:16px 24px}
 .tool-ribbon>span{font-family:var(--font-hikayat),Georgia,serif;display:flex;gap:30px;align-items:center;font-size:30px;font-weight:700;white-space:nowrap}
