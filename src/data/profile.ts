@@ -67,12 +67,12 @@ export const profile = {
   } satisfies LocalizedText,
   aboutParagraphs: {
     en: [
-      "I’m Suhaib Abuafifeh, a third-year Artificial Intelligence & Data Science student at Tafila Technical University.",
+      "I’m Suhaib Abuafifeh (also written Suhaib Abu Afifeh), a third-year Artificial Intelligence & Data Science student at Tafila Technical University in Jordan.",
       "I’m interested in building digital products that use AI to address real-world challenges. I enjoy continuous learning, exploring new technologies, and turning ideas into experiences that people can use.",
       "My work includes projects such as Murattab and FinX, where I combine programming, product thinking, and attention to user experience.",
     ],
     ar: [
-      "أنا صهيب أبو عفيفه، طالب في السنة الثالثة بتخصص الذكاء الاصطناعي وعلم البيانات في جامعة الطفيلة التقنية.",
+      "أنا صهيب أبو عفيفه، طالب في السنة الثالثة بتخصص الذكاء الاصطناعي وعلم البيانات في جامعة الطفيلة التقنية بالأردن.",
       "أهتم ببناء منتجات رقمية تستفيد من الذكاء الاصطناعي في التعامل مع تحديات واقعية. أحب التعلم المستمر، واستكشاف التقنيات الجديدة، وتحويل الأفكار إلى تجارب يمكن للناس الاستفادة منها.",
       "من مشاريعي مرتب وFinX، وأسعى من خلالها إلى الجمع بين البرمجة والتفكير في المنتج والاهتمام بتجربة المستخدم.",
     ],

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, BookOpen, ExternalLink } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
+import { localizedPath } from "@/data/seo";
 import { projects } from "@/data/projects";
 import type { ProjectEntry } from "@/data/types";
 import { getTranslations } from "@/data/translations";
@@ -65,7 +66,7 @@ export function ProjectsSection() {
                   </div>
 
                   <h3 className="font-display text-2xl font-bold text-[#4b2028] sm:text-3xl">
-                    {project.name[locale]}
+                    <a className="hover:underline underline-offset-4" href={localizedPath(locale, project.slug)}>{project.name[locale]}</a>
                   </h3>
 
                   <p className="mt-3 text-sm leading-relaxed text-[#72575a] sm:text-base">
@@ -140,7 +141,7 @@ export function ProjectsSection() {
                   </div>
 
                   <h4 className="mt-1.5 text-lg font-bold text-[#4b2028]">
-                    {project.name[locale]}
+                    <a className="hover:underline underline-offset-4" href={localizedPath(locale, project.slug)}>{project.name[locale]}</a>
                   </h4>
 
                   <p className="mt-2 text-sm leading-relaxed text-[#72575a]">

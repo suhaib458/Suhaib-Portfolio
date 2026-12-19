@@ -6,6 +6,7 @@ import { GitHubIcon } from "@/components/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import type { ProjectEntry } from "@/data/types";
 import { getTranslations } from "@/data/translations";
+import { localizedPath } from "@/data/seo";
 import { ProjectMedia } from "@/components/ProjectMedia";
 
 interface ProjectCaseStudyModalProps {
@@ -19,6 +20,7 @@ export function ProjectCaseStudyModal({
 }: ProjectCaseStudyModalProps) {
   const { locale } = useLanguage();
   const t = getTranslations(locale);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -31,6 +33,11 @@ export function ProjectCaseStudyModal({
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]') ?? []);
+        if (items.length && e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items.at(-1)?.focus(); }
+        else if (items.length && !e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); items[0].focus(); }
+      }
       if (e.key === "Escape") {
         onClose();
       }
@@ -55,6 +62,7 @@ export function ProjectCaseStudyModal({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="case-study-title"
@@ -75,6 +83,7 @@ export function ProjectCaseStudyModal({
             <p className="mt-1.5 text-sm text-[#72575a]">
               {project.tagline[locale]}
             </p>
+            <a className="mt-2 inline-block text-sm text-[#8f001a] underline underline-offset-4" href={localizedPath(locale, project.slug)}>{locale === "ar" ? "صفحة المشروع الكاملة" : "Full project case study"} ↗</a>
           </div>
 
           <button

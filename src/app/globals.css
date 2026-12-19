@@ -270,3 +270,8 @@ html[dir="rtl"] .nav-section-link::after{transform-origin:right}
 html[dir="rtl"] .reading-progress{transform-origin:right}
 @media(hover:none){.project-preview-image{filter:grayscale(0)}}
 @media(prefers-reduced-motion:reduce){.project-preview-image{transition:none}.project-preview:hover .project-preview-image{transform:none}.nav-section-link::after{transition:none}}
+
+/* Route-based language transition: complete the existing curtain after navigation. */
+html[data-language-arrival]::before { content:""; position:fixed; inset:0; z-index:9999; background:#8f001a; pointer-events:none; animation:language-arrival .8s cubic-bezier(.76,0,.24,1) both; }
+@keyframes language-arrival { 0%,15% { transform:translateX(0); } 100% { transform:translateX(-105%); } }
+@media(prefers-reduced-motion: reduce) { html[data-language-arrival]::before { display:none; } }

@@ -1,5 +1,6 @@
 "use client";
 
+import assets from "@/data/image-assets.json";
 import { useState } from "react";
 import {
   Award,
@@ -94,7 +95,10 @@ export function CertificatesSection() {
                     {cert.imagePath ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
-                        src={cert.imagePath}
+                        src={(assets as Record<string, { width: number; height: number; preview?: string }>)[cert.imagePath]?.preview ?? cert.imagePath}
+                        width={(assets as Record<string, { width: number }>)[cert.imagePath]?.width}
+                        height={(assets as Record<string, { height: number }>)[cert.imagePath]?.height}
+                        decoding="async"
                         alt={cert.imageAlt[locale]}
                         loading="lazy"
                         className="max-h-full max-w-full rounded-lg object-contain transition-transform duration-300 group-hover:scale-[1.03]"

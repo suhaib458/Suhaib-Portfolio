@@ -1,0 +1,131 @@
+{
+  "/images/badges/cisco-cpp-essentials-1.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/images/badges/cisco-data-analytics-essentials.png": {
+    "width": 1024,
+    "height": 1024,
+    "preview": "/images/badges/cisco-data-analytics-essentials-preview.webp"
+  },
+  "/images/badges/cisco-data-science-python.png": {
+    "width": 600,
+    "height": 600,
+    "preview": "/images/badges/cisco-data-science-python-preview.webp"
+  },
+  "/images/badges/cisco-find-insights-ai.png": {
+    "width": 600,
+    "height": 600,
+    "preview": "/images/badges/cisco-find-insights-ai-preview.webp"
+  },
+  "/images/badges/cisco-html-essentials.png": {
+    "width": 600,
+    "height": 600,
+    "preview": "/images/badges/cisco-html-essentials-preview.webp"
+  },
+  "/images/badges/cisco-intro-data-science.png": {
+    "width": 375,
+    "height": 375,
+    "preview": "/images/badges/cisco-intro-data-science-preview.webp"
+  },
+  "/images/badges/cisco-intro-modern-ai.png": {
+    "width": 600,
+    "height": 600,
+    "preview": "/images/badges/cisco-intro-modern-ai-preview.webp"
+  },
+  "/images/badges/cisco-javascript-essentials-1.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/images/badges/cisco-networking-basics.png": {
+    "width": 650,
+    "height": 650,
+    "preview": "/images/badges/cisco-networking-basics-preview.webp"
+  },
+  "/images/badges/cisco-operating-systems-basics.webp": {
+    "width": 2048,
+    "height": 2048,
+    "preview": "/images/badges/cisco-operating-systems-basics-preview.webp"
+  },
+  "/images/badges/cisco-python-essentials-1.png": {
+    "width": 600,
+    "height": 600,
+    "preview": "/images/badges/cisco-python-essentials-1-preview.webp"
+  },
+  "/images/badges/cisco-python-essentials-2.png": {
+    "width": 1024,
+    "height": 1024,
+    "preview": "/images/badges/cisco-python-essentials-2-preview.webp"
+  },
+  "/images/badges/claude-101.webp": {
+    "width": 754,
+    "height": 514
+  },
+  "/images/badges/claude-cowork.webp": {
+    "width": 735,
+    "height": 514
+  },
+  "/images/badges/ibm-ai-fundamentals.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/images/badges/ibm-fundamentals-ai.webp": {
+    "width": 873,
+    "height": 614
+  },
+  "/images/badges/linkedin-azure-ai-workloads.jpg": {
+    "width": 1024,
+    "height": 791,
+    "preview": "/images/badges/linkedin-azure-ai-workloads-preview.webp"
+  },
+  "/images/badges/microsoft-linkedin-azure-ai-pro.jpg": {
+    "width": 1024,
+    "height": 791,
+    "preview": "/images/badges/microsoft-linkedin-azure-ai-pro-preview.webp"
+  },
+  "/images/badges/openai-ai-foundations.png": {
+    "width": 400,
+    "height": 400,
+    "preview": "/images/badges/openai-ai-foundations-preview.webp"
+  },
+  "/images/projects/athar.webp": {
+    "width": 1366,
+    "height": 768
+  },
+  "/images/projects/baccouch.webp": {
+    "width": 1366,
+    "height": 768
+  },
+  "/images/projects/finx-marketing.webp": {
+    "width": 1366,
+    "height": 768
+  },
+  "/images/projects/finx.webp": {
+    "width": 1600,
+    "height": 900
+  },
+  "/images/projects/joudeh.webp": {
+    "width": 1366,
+    "height": 768
+  },
+  "/images/projects/mb-barber.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/images/projects/murattab-dashboard.webp": {
+    "width": 1672,
+    "height": 940
+  },
+  "/images/projects/murattab.webp": {
+    "width": 850,
+    "height": 850
+  },
+  "/images/projects/ranosh.webp": {
+    "width": 1366,
+    "height": 768
+  },
+  "/images/suhaib-portrait-20261217.webp": {
+    "width": 1536,
+    "height": 2048
+  }
+}

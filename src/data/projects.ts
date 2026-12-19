@@ -520,4 +520,128 @@ export const projects: ProjectEntry[] = [
     liveUrl: "https://haneen-baccouch.netlify.app/",
     liveUrlApproved: true,
   },
+
+  {
+    "id": "datamind",
+    "slug": "datamind",
+    "featured": false,
+    "visualKind": "datamind",
+    "name": {
+      "en": "DataMind — Data Science Automation",
+      "ar": "DataMind — أتمتة علم البيانات"
+    },
+    "tagline": {
+      "en": "A planned workflow for data exploration and machine learning.",
+      "ar": "مسار عمل مخطط لاستكشاف البيانات وتعلم الآلة."
+    },
+    "category": {
+      "en": "Data Science · Machine Learning",
+      "ar": "علم البيانات · تعلم الآلة"
+    },
+    "shortDescription": {
+      "en": "An in-development data science project intended to assist with dataset preparation, exploratory analysis and model evaluation.",
+      "ar": "مشروع علم بيانات قيد التطوير يهدف إلى المساعدة في إعداد مجموعات البيانات والتحليل الاستكشافي وتقييم النماذج."
+    },
+    "overview": {
+      "en": "DataMind explores how a reproducible workflow can help turn messy tabular data into understandable analyses and experiments. The project is in its planning and early development stage; the intended workflow is not presented as a finished product.",
+      "ar": "يستكشف DataMind كيف يمكن لمسار عمل قابل للتكرار أن يحوّل البيانات الجدولية غير المنظمة إلى تحليلات وتجارب مفهومة. المشروع في مرحلة التخطيط والتطوير الأولي، ولا يُعرض بوصفه منتجًا مكتملًا."
+    },
+    "problem": {
+      "en": "Raw datasets can include missing values, inconsistent formats and unclear quality. Meaningful model evaluation requires transparent preparation and validation.",
+      "ar": "قد تتضمن البيانات الأولية قيمًا مفقودة وتنسيقات غير متسقة ومشكلات جودة. يتطلب تقييم النماذج إعدادًا وتحققًا واضحين."
+    },
+    "solution": {
+      "en": "The planned approach separates ingestion, cleaning, exploration and model evaluation, so that decisions and results can be reviewed rather than treated as a black box.",
+      "ar": "يقسم النهج المخطط العمل إلى إدخال البيانات وتنظيفها واستكشافها وتقييم النماذج، بحيث تكون القرارات والنتائج قابلة للمراجعة."
+    },
+    "role": {
+      "en": "Project creator and developer.",
+      "ar": "صاحب فكرة المشروع والمطور."
+    },
+    "features": {
+      "en": [],
+      "ar": []
+    },
+    "technologies": [],
+    "status": {
+      "en": "Early development / planning. No public benchmark or live demo is claimed.",
+      "ar": "التطوير الأولي والتخطيط. لا توجد نتائج قياس منشورة أو نسخة تجريبية عامة مؤكدة."
+    },
+    "futureImprovements": {
+      "en": [
+        "Develop reproducible dataset preparation and analysis.",
+        "Implement and evaluate models on documented datasets.",
+        "Publish reproducible tests and results when available."
+      ],
+      "ar": [
+        "تطوير خطوات إعداد وتحليل البيانات القابلة للتكرار.",
+        "تنفيذ النماذج وتقييمها على مجموعات بيانات موثقة.",
+        "نشر الاختبارات والنتائج القابلة للتكرار عند توفرها."
+      ]
+    }
+  },
+  {
+    "id": "personal-portfolio",
+    "slug": "personal-portfolio",
+    "featured": false,
+    "visualKind": "portfolio",
+    "name": {
+      "en": "Personal Portfolio — Suhaib Abuafifeh",
+      "ar": "حافظة الأعمال الشخصية — صهيب أبو عفيفه"
+    },
+    "tagline": {
+      "en": "A bilingual editorial portfolio showcasing projects and learning.",
+      "ar": "حافظة أعمال تحريرية ثنائية اللغة تعرض المشاريع والتعلم."
+    },
+    "category": {
+      "en": "Web Development · Personal Website",
+      "ar": "تطوير الويب · موقع شخصي"
+    },
+    "shortDescription": {
+      "en": "This bilingual portfolio presents my AI and data science projects, education, credentials and contact information through an interactive editorial interface.",
+      "ar": "تعرض حافظة الأعمال ثنائية اللغة مشاريعي في الذكاء الاصطناعي وعلم البيانات والتعليم والشهادات وطرق التواصل من خلال واجهة تحريرية تفاعلية."
+    },
+    "overview": {
+      "en": "The site combines an original beige and burgundy visual identity with Arabic RTL and English LTR content. Portfolio content is maintained in structured data files, with case studies, accessible navigation and credentials.",
+      "ar": "يجمع الموقع بين هوية بصرية باللون البيج والعنابي ومحتوى عربي من اليمين إلى اليسار وإنجليزي من اليسار إلى اليمين. تُدار بيانات الحافظة في ملفات منظمة تشمل دراسات المشاريع والتنقل والشهادات."
+    },
+    "problem": {
+      "en": "A portfolio should explain projects and skills clearly while making bilingual content easy to discover and navigate.",
+      "ar": "ينبغي أن توضّح حافظة الأعمال المشاريع والمهارات وتسهّل اكتشاف المحتوى ثنائي اللغة والتنقل فيه."
+    },
+    "solution": {
+      "en": "A Next.js site with localized routes, interactive name and portrait effects, project case studies, credential filters and a contact form.",
+      "ar": "موقع Next.js بمسارات محلية وتأثيرات تفاعلية للاسم والصورة ودراسات للمشاريع ومرشحات للشهادات ونموذج للتواصل."
+    },
+    "role": {
+      "en": "Portfolio owner and product developer.",
+      "ar": "صاحب الحافظة ومطور المنتج."
+    },
+    "features": {
+      "en": [
+        "English and Arabic content with matching text direction",
+        "Interactive portrait reveal and project previews",
+        "Dedicated project case studies and credential filters",
+        "Contact form and social links"
+      ],
+      "ar": [
+        "محتوى عربي وإنجليزي باتجاه مناسب لكل لغة",
+        "إظهار تفاعلي للصورة ومعاينات المشاريع",
+        "دراسات مشاريع مستقلة ومرشحات للشهادات",
+        "نموذج تواصل وروابط اجتماعية"
+      ]
+    },
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    "status": {
+      "en": "Published personal website.",
+      "ar": "موقع شخصي منشور."
+    }
+  }
+,
 ];

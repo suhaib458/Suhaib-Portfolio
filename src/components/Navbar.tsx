@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Globe, Menu, X, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { localizedPath } from "@/data/seo";
 import { profile } from "@/data/profile";
 import { getTranslations } from "@/data/translations";
 
-export function Navbar() {
+export function Navbar({ projectSlug }: { projectSlug?: string } = {}) {
   const { locale, toggleLocale, transitioning } = useLanguage();
   const t = getTranslations(locale);
+  const home = projectSlug ? localizedPath(locale) : "";
+  const alternate = locale === "ar" ? "en" : "ar";
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -80,7 +83,7 @@ export function Navbar() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-8">
           {/* Typographic Logo */}
           <a
-            href="#hero"
+            href={home + "#hero"}
             className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-lg px-1"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#8f001a]/40 bg-[#e0d5b8] font-mono text-xs font-semibold tracking-wider text-[#8f001a] transition-colors group-hover:border-[#8f001a] group-hover:bg-[#8f001a]/15">
@@ -99,7 +102,7 @@ export function Navbar() {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={home + item.href}
                 aria-current={activeSection === item.href.slice(1) ? "location" : undefined}
                 className="nav-section-link rounded-lg px-3 py-2 text-sm text-[#72575a] transition-colors"
               >
@@ -110,20 +113,21 @@ export function Navbar() {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleLocale}
-              disabled={transitioning}
+            <a
+              href={localizedPath(alternate, projectSlug)}
+              hrefLang={alternate}
+              onClick={(e) => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); if (!transitioning) toggleLocale(); } }}
+              aria-disabled={transitioning || undefined}
               className="language-switch"
               aria-label={t.nav.switchLangLabel}
 
             >
               <Globe className="h-3.5 w-3.5 text-[#8f001a]" aria-hidden="true" />
               <span className="language-options" dir="ltr"><span className={locale === "en" ? "is-current" : ""}>EN</span><span aria-hidden="true">/</span><span className={locale === "ar" ? "is-current" : ""}>عربي</span></span>
-            </button>
+            </a>
 
             <a
-              href="#contact"
+              href={home + "#contact"}
               className="hidden min-h-[40px] items-center gap-1.5 rounded-lg bg-[#8f001a] px-4 py-2 text-xs font-semibold text-[#fff5df] transition-colors hover:bg-[#690013] sm:inline-flex"
             >
               <span>{t.nav.letsTalk}</span>
@@ -160,7 +164,7 @@ export function Navbar() {
               {navItems.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={home + item.href}
                   onClick={() => setMobileOpen(false)}
                   className="flex min-h-[44px] items-center rounded-xl px-3 text-base font-medium text-[#4b2028] transition-colors hover:bg-[#e0d5b8] hover:text-[#8f001a]"
                 >
@@ -168,7 +172,7 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href={home + "#contact"}
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#8f001a] px-4 py-2.5 text-sm font-semibold text-[#fff5df]"
               >

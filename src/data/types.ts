@@ -38,7 +38,9 @@ export type ProjectVisualKind =
   | "mb-barber"
   | "ranosh"
   | "joudeh"
-  | "baccouch";
+  | "baccouch"
+  | "datamind"
+  | "portfolio";
 
 export interface ProjectEntry {
   id: string;
